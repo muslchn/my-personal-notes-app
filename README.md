@@ -2,6 +2,8 @@
 
 Aplikasi Catatan Pribadi berbasis React untuk proyek akhir Dicoding. Aplikasi ini dibuat dari starter project yang disediakan dan menyelesaikan kebutuhan Basic, Skilled, dan Advanced pada rubrik penilaian tanpa menambahkan framework UI lain.
 
+Data catatan dikelola di state React selama aplikasi berjalan. Aplikasi belum menggunakan penyimpanan permanen, sehingga perubahan akan kembali ke data awal ketika halaman dimuat ulang.
+
 ## Fitur
 
 - Menampilkan data catatan awal dari utilitas `getInitialData`.
@@ -12,9 +14,17 @@ Aplikasi Catatan Pribadi berbasis React untuk proyek akhir Dicoding. Aplikasi in
 - Mencari catatan berdasarkan judul atau isi secara case-insensitive.
 - Menyorot kata kunci pencarian pada judul dan isi catatan menggunakan elemen `<mark>`.
 - Mengelompokkan catatan berdasarkan bulan dan tahun pembuatan.
-- Membatasi judul sampai 50 karakter melalui state.
+- Membatasi judul sampai 50 karakter melalui controlled state dan atribut input.
+- Menolak submit apabila judul hanya berisi spasi.
 - Menolak submit apabila isi catatan kurang dari 10 karakter.
 - Menyediakan empty state yang konsisten untuk daftar kosong.
+
+## Kesesuaian Review Mandiri
+
+- Penguasaan array function: aplikasi menggunakan `map`, `filter`, `reduce`, dan `sort` untuk mengolah daftar catatan.
+- Reusable component: aksi catatan menggunakan komponen `NoteActionButton`.
+- State dan event management: state utama berada di `App.jsx`, sementara event dari form, pencarian, hapus, dan arsip dikirim melalui handler.
+- Controlled form: input judul, isi catatan, dan pencarian dikontrol oleh state React.
 
 ## Alur Penggunaan
 
@@ -28,10 +38,10 @@ Aplikasi Catatan Pribadi berbasis React untuk proyek akhir Dicoding. Aplikasi in
 
 ## Validasi Form
 
-- Judul wajib diisi dan dibatasi sampai 50 karakter menggunakan state React.
+- Judul wajib diisi, tidak boleh hanya berisi spasi, dan dibatasi sampai 50 karakter.
 - Counter sisa karakter judul diperbarui secara langsung.
 - Isi catatan wajib diisi dengan minimal 10 karakter.
-- Pesan error ditampilkan ketika isi catatan belum memenuhi batas minimal.
+- Pesan error ditampilkan ketika judul atau isi catatan belum memenuhi validasi.
 - Form akan dikosongkan kembali setelah catatan berhasil dibuat.
 
 ## Teknologi
@@ -102,6 +112,13 @@ npm run dev
 
 Setelah server berjalan, buka URL yang ditampilkan oleh Vite di terminal.
 
+Untuk melihat hasil build produksi secara lokal:
+
+```bash
+npm run build
+npm run serve
+```
+
 ## Script
 
 | Script | Fungsi |
@@ -120,7 +137,7 @@ npx eslint src
 
 - Proyek ini menggunakan React dan `react-dom`.
 - Kode tidak diminify secara manual.
-- Berkas yang dihasilkan otomatis oleh instalasi atau proses build tidak perlu disertakan saat membuat ZIP pengumpulan.
+- Berkas yang dihasilkan otomatis oleh instalasi dependency atau proses build tidak perlu disertakan saat membuat ZIP pengumpulan.
 - Instruksi proyek digunakan sebagai acuan pengerjaan, tetapi tidak perlu dijelaskan ulang di README ini.
 
 ## Status Verifikasi

@@ -2,6 +2,7 @@ import React from 'react';
 
 const TITLE_MAX_LENGTH = 50;
 const BODY_MIN_LENGTH = 10;
+const TITLE_REQUIRED_MESSAGE = 'Judul catatan wajib diisi';
 
 class NoteInput extends React.Component {
   constructor(props) {
@@ -48,7 +49,13 @@ class NoteInput extends React.Component {
     console.warn('[TODO] Submit note', this.state);
 
     const { title, body } = this.state;
+    const trimmedTitle = title.trim();
     const trimmedBody = body.trim();
+
+    if (!trimmedTitle) {
+      this.setState({ errorMessage: TITLE_REQUIRED_MESSAGE });
+      return;
+    }
 
     // TODO [Advanced] tolak submit ketika body kurang dari 10 karakter dan tampilkan pesan error.
     if (trimmedBody.length < BODY_MIN_LENGTH) {
@@ -60,7 +67,7 @@ class NoteInput extends React.Component {
 
     // TODO [Basic] panggil props.addNote dengan data title & body dari state, lalu reset form.
     this.props.addNote({
-      title: title.trim(),
+      title: trimmedTitle,
       body: trimmedBody,
     });
 
@@ -109,6 +116,7 @@ class NoteInput extends React.Component {
             placeholder="Ini adalah judul ..."
             value={title}
             onChange={this.onTitleChangeEventHandler}
+            maxLength={TITLE_MAX_LENGTH}
             required
             data-testid="note-input-title-field"
           />
